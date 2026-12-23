@@ -21,8 +21,9 @@ export default function Home() {
               machine learning, adversarial robustness, neural-signal representation learning,
               empirical ML evaluation, and mathematical and combinatorial optimization.
             </p>
-            <div className="intro-links" aria-label="Contact and academic CV">
-              <a href={site.cvUrl} download="Bhavya_Bhatt_CV.pdf">Download CV (PDF)</a>
+            <div className="intro-links" aria-label="Downloads and contact">
+              <a href={site.resumeUrl} download>Download Resume</a>
+              <a href={site.academicCvUrl} download>Download Academic CV</a>
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href={`mailto:${site.email}`}>Email</a>
             </div>

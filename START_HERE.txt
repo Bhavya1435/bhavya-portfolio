@@ -8,6 +8,8 @@ BHAVYA BHATT - FULL PORTFOLIO (PHOTO EDITION)
 6. Visit: http://localhost:3000
 
 The ZIP contains ALL website files and your portrait.
-Your photo is in public/profile.jpg and the resume is in public/resume.pdf.
+Your photo is in public/profile.jpg.
+The resume is in public/Bhavya_Bhatt_Resume.pdf.
+The academic CV is in public/Bhavya_Bhatt_Academic_CV.pdf.
 The file package.json must be visible in the opened folder.
 Close the old development server before starting this one.

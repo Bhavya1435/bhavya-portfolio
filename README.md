@@ -1,6 +1,6 @@
 # Bhavya Bhatt — minimal student/research portfolio
 
-A complete Next.js + TypeScript project using plain CSS. Designed as a restrained student and researcher portfolio: white background, understated typography, a small personal portrait, education and research-first ordering, concise project entries, and eight case studies. No flashy animations, gradients, coloured tiles, or marketing-style language.
+A complete Next.js + TypeScript project using plain CSS. Designed as a restrained student and researcher portfolio: white background, understated typography, a small personal portrait, education and research-first ordering, concise project entries, and case studies. No flashy animations, gradients, coloured tiles, or marketing-style language.
 
 ## Start
 
@@ -15,13 +15,14 @@ If an older website is still running on port 3000, stop it in its terminal with 
 - Project summaries, contributions, categories and dates: `data/site.ts`.
 - Homepage layout and wording: `app/page.tsx`.
 - Colours, spacing and typography: `app/globals.css`.
-- Resume: `public/resume.pdf`.
+- Professional resume: `public/Bhavya_Bhatt_Resume.pdf`.
+- Academic CV: `public/Bhavya_Bhatt_Academic_CV.pdf`.
 - Portrait: `public/profile.jpg` (shown as a small cropped portrait using CSS; original image is preserved).
 - Site metadata: `app/layout.tsx`.
 
-Every entry in `data/site.ts` has a detailed page at `/work/<slug>`. The website currently includes eight project/research pages based on resume history. Do not publish private datasets, unpublished research results, or code you cannot share. Add real screenshots and GitHub/demo links only once you have checked them.
+Each project in `data/site.ts` has a detailed page at `/work/<slug>`. Do not publish private datasets, unpublished research results, or code you cannot share. Add real screenshots and GitHub/demo links only once you have checked them.
 
-The intro uses the resume wording **Honours B.Sc. double degree in Computer Science and Physics, with a Mathematics minor**. It is deliberately not described as a "double major."
+The academic CV and site intro use **Honours B.Sc. double degree in Computer Science and Physics, with a Mathematics minor**.
 
 ## Publish
 

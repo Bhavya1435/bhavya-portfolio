@@ -13,7 +13,8 @@ export function Header() {
           <Link href="/#projects">Projects</Link>
           <Link href="/#experience">Experience</Link>
           <Link href="/#contact">Contact</Link>
-          <a href={site.cvUrl} download="Bhavya_Bhatt_CV.pdf">CV</a>
+          <a href={site.resumeUrl} download aria-label="Download Resume">Resume</a>
+          <a href={site.academicCvUrl} download aria-label="Download Academic CV">Academic CV</a>
         </nav>
       </div>
     </header>

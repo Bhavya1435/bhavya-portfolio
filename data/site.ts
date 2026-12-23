@@ -7,7 +7,8 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/bhavya-bhatt-79555a215",
   github: "https://github.com/Bhavya1435",
   location: "Ontario, Canada",
-  cvUrl: "/resume.pdf",
+  resumeUrl: "/Bhavya_Bhatt_Resume.pdf",
+  academicCvUrl: "/Bhavya_Bhatt_Academic_CV.pdf",
   headline: "Honours B.Sc. double degree in Computer Science and Physics.",
   subheadline:
     "Undergraduate research and software projects in machine learning, optimization, and engineering.",
