@@ -7,12 +7,41 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/bhavya-bhatt-79555a215",
   github: "https://github.com/Bhavya1435",
   location: "Ontario, Canada",
+  cvUrl: "/resume.pdf",
   headline: "Honours B.Sc. double degree in Computer Science and Physics.",
   subheadline:
     "Undergraduate research and software projects in machine learning, optimization, and engineering.",
 };
 
-export type Category = "Research" | "AI / ML" | "Software" | "Aerospace" | "Embedded";
+export const publications = [
+  {
+    id: "intellisys-2027",
+    title: "Beyond Task Accuracy: Representation, Architecture and Task Effects on Privacy–Utility Trade-offs in Differentially Private EEG Learning",
+    authors: "Bhavya Bhatt and Garima Bajwa",
+    conference: "13th Intelligent Systems Conference (IntelliSys 2027)",
+    location: "Amsterdam, Netherlands",
+    status: "Accepted for oral presentation and publication",
+    authorPosition: 1,
+  },
+  {
+    id: "cvis-2026-eeg",
+    title: "Representation Matters: Privacy-Utility Trade-offs of Raw and Grayscale EEG under Differential Privacy",
+    authors: "B. Bhatt, P. Ravishankar, and G. Bajwa",
+    conference: "CVIS 2026",
+    status: "Accepted",
+    authorPosition: 1,
+  },
+  {
+    id: "cvis-2026-mnist",
+    title: "When Does Adversarial Training Stop a Backdoor Attack? A Study on MNIST",
+    authors: "P. Ravishankar, B. Bhatt, and G. Bajwa",
+    conference: "CVIS 2026",
+    status: "Accepted",
+    authorPosition: 2,
+  },
+];
+
+export type Category = "Research" | "AI / ML" | "Software" | "Scientific computing" | "Aerospace" | "Embedded";
 export type Project = {
   slug: string;
   title: string;
@@ -32,33 +61,49 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "eeg-privacy-research",
-    title: "Privacy-Aware EEG Classification",
-    eyebrow: "Undergraduate Research · Lakehead University",
+    title: "EEG Privacy & Trustworthy Machine Learning",
+    eyebrow: "Undergraduate Researcher · Supervisor: Dr. Garima Bajwa",
     category: "Research",
-    period: "2026 – Present",
+    period: "Jan 2026 – Present",
     featured: true,
     description:
-      "Exploring what dementia classification models learn about the person behind the EEG signal — and how to measure the privacy tradeoff.",
+      "Studying how representation, model architecture, and task affect privacy–utility trade-offs in differentially private EEG learning.",
     overview:
-      "Research with Dr. Garima Bajwa examining subject-identity leakage and predictive performance in EEG-based dementia classification, across Alzheimer's disease, frontotemporal dementia, and healthy controls.",
+      "Research with Dr. Garima Bajwa on privacy and predictive utility in EEG learning. The CVIS 2026 work compares raw and grayscale ERP CORE N170 EEG representations. The IntelliSys 2027 work studies the effects of representation, architecture, and task. Related work examines subject-identity leakage in EEG-based dementia classification across Alzheimer's disease, frontotemporal dementia, and healthy controls.",
     problem:
       "A diagnostic model can perform well while retaining unintended subject-identifying information. Measuring both outcomes requires careful data splitting and reproducible evaluation.",
     contributions: [
-      "Developed subject-wise EEG preprocessing and train/validation/test pipelines.",
-      "Implemented and evaluated deep-learning baselines including EEGNet and ShallowFBCSPNet with Python and PyTorch.",
-      "Designed experiments to investigate subject-identity leakage alongside diagnostic performance.",
-      "Presented the research at the Rita Nicholas Undergraduate Research Conference (February 2026)."
+      "Built reproducible EEG preprocessing, representation conversion, training, and evaluation pipelines with subject-wise data splits.",
+      "Compared raw and grayscale EEG with matched CNNs under non-private and differentially private training at four privacy budgets for the CVIS 2026 study.",
+      "Implemented baselines including EEGNet and ShallowFBCSPNet and investigated subject-identity leakage alongside diagnostic performance.",
+      "Presented “Balancing Privacy and Utility in EEG-Based Dementia Classification” at the Rita Nicholas Undergraduate Research Conference at Lakehead University in February 2026."
     ],
     outcome:
-      "Established experimental workflows to study the relationship between diagnosis performance and privacy risk. Research is ongoing; private study data and unpublished results are not displayed.",
-    stack: ["Python", "PyTorch", "EEGNet", "EEG analysis", "Experimental design"]
+      "The CVIS 2026 study found that representation choice affected privacy–utility trade-offs and that repeated-trial subject identity recovery remained high under trial-level privacy training. The first-author IntelliSys 2027 paper was accepted for oral presentation and publication.",
+    stack: ["Python", "PyTorch", "MNE-Python", "scikit-learn", "Opacus", "Differential privacy", "Subject-wise evaluation"]
+  },
+  {
+    slug: "charged-particle-dynamics",
+    title: "Charged Particle Dynamics · Numerical Simulation",
+    eyebrow: "Classical Mechanics II · Lakehead University · Dr. Hubert de Guise",
+    category: "Scientific computing",
+    period: "Fall 2026",
+    description: "A collaborative course project on charged-particle trajectories and guiding-center approximations.",
+    overview: "Implemented five numerical investigations of Lorentz-force dynamics and validated the simulations against theoretical predictions.",
+    problem: "How accurately does the guiding-center approximation represent full particle trajectories in the prescribed magnetic fields?",
+    contributions: [
+      "Implemented and validated numerical simulations using Python, NumPy, SciPy, and Matplotlib.",
+      "Compared full trajectories with guiding-center approximations and tested convergence, conservation, and sensitivity."
+    ],
+    outcome: "In the prescribed off-axis magnetic bottle simulation, gyro-averaging reduced maximum position error from 1.505 to 0.111, a 13.6-fold reduction.",
+    stack: ["Python", "NumPy", "SciPy", "Matplotlib", "Numerical ODE integration"]
   },
   {
     slug: "see-2-sound",
     title: "SEE-2-SOUND",
     eyebrow: "Award-winning Hackathon · Spatial AI",
     category: "AI / ML",
-    period: "2024",
+    period: "Apr – Jun 2024",
     featured: true,
     description:
       "Zero-shot pipeline exploring how visual scenes can be translated into spatial audio.",
@@ -111,8 +156,8 @@ export const projects: Project[] = [
     problem:
       "A proposed delivery plan is only useful if its aircraft can actually carry the assigned cargo. Totes, payload weight, and cargo volume impose hard constraints.",
     contributions: [
-      "Worked on parsing capacity data from CSV files.",
-      "Implemented or supported aircraft loading checks for tote count, weight, and available cargo volume.",
+      "Implemented flight-capacity CSV parsing and load-planning constraints.",
+      "Checked aircraft loading against tote count, weight, and available cargo volume.",
       "Helped translate operational constraints into testable application logic while coordinating with teammates."
     ],
     outcome:
@@ -124,7 +169,7 @@ export const projects: Project[] = [
     title: "FINCH 3U CubeSat · ML Tooling",
     eyebrow: "University of Toronto Aerospace Team",
     category: "Aerospace",
-    period: "2023 – 2024",
+    period: "May 2023 – Sep 2024",
     featured: true,
     description:
       "Reference-data automation, synthetic image-shift generation, and ML validation tooling for a student satellite program.",
@@ -145,9 +190,9 @@ export const projects: Project[] = [
   {
     slug: "graph-optimization",
     title: "Graph Ordering & Integer Programming",
-    eyebrow: "Undergraduate Research · Lakehead University",
+    eyebrow: "Undergraduate Researcher · Supervisor: Dr. Moira MacNeil",
     category: "Research",
-    period: "2026 – Present",
+    period: "May 2026 – Present",
     featured: true,
     description:
       "Mathematical formulations for graph vertex-ordering under precedence and budget constraints.",
@@ -163,6 +208,19 @@ export const projects: Project[] = [
     outcome:
       "Developing and comparing mathematical models to better understand the underlying combinatorial problem; research is ongoing.",
     stack: ["Integer linear programming", "Graph theory", "Optimization", "Algorithms"]
+  },
+  {
+    slug: "software-repository-mining",
+    title: "Software Repository Mining",
+    eyebrow: "Undergraduate Researcher · Supervisor: Dr. Saikat Mondal",
+    category: "Research",
+    period: "Sep 2026 – Present",
+    description: "Exploring software repository and developer-skills data for the MSR 2027 Mining Challenge.",
+    overview: "Undergraduate research at Lakehead University with Dr. Saikat Mondal on empirical questions about software development.",
+    problem: "What empirical questions about developer skills can be studied with the repository data available for the MSR 2027 Mining Challenge?",
+    contributions: ["Exploring repository and developer-skills data and identifying empirical research questions."],
+    outcome: "Research is ongoing.",
+    stack: ["Software repository mining", "Empirical research"]
   },
   {
     slug: "dygnostech",
@@ -189,7 +247,7 @@ export const projects: Project[] = [
     title: "Robotics & Embedded Prototypes",
     eyebrow: "Robotrix India · Developer Internship",
     category: "Embedded",
-    period: "2021",
+    period: "Jan – Apr 2021",
     description:
       "Connected software and hardware in IoT lab automation and a low-cost quadcopter control prototype.",
     overview:
@@ -207,15 +265,21 @@ export const projects: Project[] = [
 
 export const otherExperience = [
   {
-    organization: "Indian Space Society",
-    role: "Research Fellow",
-    date: "2021 – 2022",
-    text: "Co-authored a literature review on quasars as standard candles, synthesizing research findings and open questions."
+    organization: "Lakehead University · Dr. Saad Bin Ahmed",
+    role: "Volunteer Researcher · Quantum Computing",
+    date: "Jan – Apr 2026",
+    text: "Contributed to a preliminary exploration of quantum implementations of the Transformer attention mechanism."
   },
   {
     organization: "University of Toronto Aerospace Team",
     role: "Thermal Team Researcher",
-    date: "2022 – 2023",
+    date: "Oct 2022 – May 2023",
     text: "Researched thermo-optical tape properties for spacecraft thermal applications and documented findings for the engineering team."
+  },
+  {
+    organization: "Indian Space Society",
+    role: "Research Fellow (Remote)",
+    date: "Nov 2021 – Feb 2022",
+    text: "Contributed to a literature review on quasars as standard candles, synthesizing prior work and open questions."
   }
 ];

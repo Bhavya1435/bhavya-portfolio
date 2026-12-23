@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { otherExperience, projects, site } from "@/data/site";
+import { otherExperience, projects, publications, site } from "@/data/site";
 
-const researchSlugs = ["eeg-privacy-research", "graph-optimization"];
-const research = researchSlugs.map((slug) => projects.find((p) => p.slug === slug)!);
-const applied = projects.filter((p) => !researchSlugs.includes(p.slug));
+const research = projects.filter((project) => project.category === "Research");
+const applied = projects.filter((project) => project.category !== "Research");
+const firstAuthorCount = publications.filter((paper) => paper.authorPosition === 1).length;
 
 export default function Home() {
   return (
@@ -17,13 +17,12 @@ export default function Home() {
             <p className="intro-subtitle">Honours B.Sc. double degree in Computer Science and Physics</p>
             <p className="intro-affiliation">Mathematics minor · Lakehead University</p>
             <p className="intro-description">
-              I am an undergraduate student and researcher working on machine learning evaluation,
-              mathematical optimization, and software development. I enjoy projects that combine
-              careful experimentation with practical engineering, from EEG analysis to aerospace
-              and computer vision applications.
+              I am an undergraduate researcher interested in privacy-preserving and trustworthy
+              machine learning, adversarial robustness, neural-signal representation learning,
+              empirical ML evaluation, and mathematical and combinatorial optimization.
             </p>
-            <div className="intro-links" aria-label="Contact and resume">
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+            <div className="intro-links" aria-label="Contact and academic CV">
+              <a href={site.cvUrl} download="Bhavya_Bhatt_CV.pdf">Download CV (PDF)</a>
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href={`mailto:${site.email}`}>Email</a>
             </div>
@@ -39,6 +38,11 @@ export default function Home() {
             />
           </figure>
         </div>
+        <p className="intro-announcement">
+          <strong>IntelliSys 2027.</strong> My first-author paper on representation, architecture,
+          and task effects in differentially private EEG learning was accepted for oral presentation
+          and publication in Amsterdam. <Link href="#intellisys-2027">Publication details</Link>
+        </p>
       </section>
 
       <section className="content-section education-section" id="education">
@@ -46,19 +50,41 @@ export default function Home() {
           <h2>Education</h2>
         </header>
         <div className="education-row">
-          <div className="entry-aside"><span>2024 – Present</span></div>
+          <div className="entry-aside"><span>Sep 2024 – May 2027 (expected)</span></div>
           <div>
             <h3>Lakehead University</h3>
             <p>Honours Bachelor of Science, double degree in Computer Science and Physics; minor in Mathematics.</p>
-            <p className="education-detail">Selected coursework: Quantum Information &amp; Quantum Computing, Advanced Topics in Algorithms, and Big Data.</p>
+            <p className="education-detail">Major average of 85.4%. Selected coursework includes graduate-level Advanced Topics in Algorithms (97%), Quantum Information &amp; Quantum Computing (99%), Big Data (93%), and Partial Differential Equations I (90%).</p>
           </div>
         </div>
         <div className="education-row education-previous">
-          <div className="entry-aside"><span>2022 – 2024</span></div>
+          <div className="entry-aside"><span>Sep 2022 – Sep 2024</span></div>
           <div>
             <h3>University of Toronto</h3>
             <p>Coursework in Astronomy &amp; Astrophysics.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="content-section" id="publications">
+        <header className="section-heading">
+          <h2>Publications</h2>
+          <p>{publications.length} accepted conference papers, including {firstAuthorCount} first-author papers.</p>
+        </header>
+        <div className="entries">
+          {publications.map((paper, index) => (
+            <article className={`entry${index === 0 ? " featured-publication" : ""}`} id={paper.id} key={paper.id}>
+              <div className="entry-aside">
+                <span>{paper.authorPosition === 1 ? "First author" : "Second author"}</span>
+              </div>
+              <div className="entry-main">
+                <h3>{paper.title}</h3>
+                <p className="entry-context">{paper.authors}</p>
+                <p>{paper.conference}{paper.location && ` · ${paper.location}`}</p>
+                <p className="entry-contribution"><strong>{paper.status}</strong></p>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -126,9 +152,10 @@ export default function Home() {
       <section className="content-section skills-section" id="skills">
         <header className="section-heading"><h2>Technical skills</h2></header>
         <dl className="skills-list">
-          <div><dt>Programming</dt><dd>Python, C/C++, Java, JavaScript; TypeScript in project work</dd></div>
-          <div><dt>Machine learning</dt><dd>PyTorch, deep learning, EEG analysis, computer vision, RAG, graph neural networks, model evaluation</dd></div>
-          <div><dt>Research &amp; tools</dt><dd>Experimental design, optimization, Git, Linux, Streamlit, Flask, WebAssembly, Arduino, Raspberry Pi</dd></div>
+          <div><dt>Programming</dt><dd>Python, C/C++, Java, JavaScript, TypeScript</dd></div>
+          <div><dt>ML &amp; scientific computing</dt><dd>PyTorch, scikit-learn, Opacus, MNE-Python, NumPy, SciPy, pandas, Matplotlib, CNNs, EEG signal analysis, computer vision, RAG, graph neural networks</dd></div>
+          <div><dt>Methods</dt><dd>Differential privacy, adversarial ML, subject-wise evaluation, experimental design, integer linear programming, numerical ODE integration, convergence testing</dd></div>
+          <div><dt>Tools</dt><dd>Git, Linux, Streamlit, Flask, WebAssembly, Graphviz, Arduino, Raspberry Pi, LaTeX</dd></div>
         </dl>
       </section>
 

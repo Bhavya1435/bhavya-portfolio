@@ -4,8 +4,8 @@ import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Bhavya Bhatt | Portfolio", template: "%s | Bhavya Bhatt" },
-  description: "Projects and research by Bhavya Bhatt, Honours B.Sc. double degree student in Computer Science and Physics at Lakehead University.",
+  title: { default: "Bhavya Bhatt | Academic Portfolio", template: "%s | Bhavya Bhatt" },
+  description: "Bhavya Bhatt researches trustworthy machine learning, EEG privacy, and mathematical optimization at Lakehead University. View accepted papers, projects, and CV.",
   icons: [{ rel: "icon", url: "/favicon.svg" }],
 };
 
