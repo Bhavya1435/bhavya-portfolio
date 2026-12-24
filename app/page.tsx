@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { otherExperience, projects, publications, site } from "@/data/site";
+import { otherExperience, projects, publications, quantumVolunteerResearch, site } from "@/data/site";
 
 const research = projects.filter((project) => project.category === "Research");
 const applied = projects.filter((project) => project.category !== "Research");
@@ -91,7 +91,7 @@ export default function Home() {
 
       <section className="content-section" id="research">
         <header className="section-heading">
-          <h2>Research</h2>
+          <h2>Research experience</h2>
           <p>Undergraduate research at Lakehead University.</p>
         </header>
         <div className="entries">
@@ -107,6 +107,16 @@ export default function Home() {
               </div>
             </article>
           ))}
+          <article className="entry" id="quantum-volunteer-research">
+            <div className="entry-aside"><span>{quantumVolunteerResearch.period}</span><span>{quantumVolunteerResearch.organization}</span></div>
+            <div className="entry-main">
+              <h3>{quantumVolunteerResearch.role}</h3>
+              <p className="entry-context">Supervisor: {quantumVolunteerResearch.supervisor}</p>
+              <ul className="entry-activities">
+                {quantumVolunteerResearch.activities.map((activity) => <li key={activity}>{activity}</li>)}
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -154,8 +164,8 @@ export default function Home() {
         <header className="section-heading"><h2>Technical skills</h2></header>
         <dl className="skills-list">
           <div><dt>Programming</dt><dd>Python, C/C++, Java, JavaScript, TypeScript</dd></div>
-          <div><dt>ML &amp; scientific computing</dt><dd>PyTorch, scikit-learn, Opacus, MNE-Python, NumPy, SciPy, pandas, Matplotlib, CNNs, EEG signal analysis, computer vision, RAG, graph neural networks</dd></div>
-          <div><dt>Methods</dt><dd>Differential privacy, adversarial ML, subject-wise evaluation, experimental design, integer linear programming, numerical ODE integration, convergence testing</dd></div>
+          <div><dt>ML &amp; scientific computing</dt><dd>PyTorch, scikit-learn, Opacus, MNE-Python, NumPy, SciPy, pandas, Matplotlib, CNNs, computer vision, RAG, graph neural networks</dd></div>
+          <div><dt>Methods</dt><dd>Differential privacy, adversarial ML, EEG signal analysis, participant-disjoint evaluation, experimental design, integer linear programming, numerical ODE integration, convergence testing</dd></div>
           <div><dt>Tools</dt><dd>Git, Linux, Streamlit, Flask, WebAssembly, Graphviz, Arduino, Raspberry Pi, LaTeX</dd></div>
         </dl>
       </section>

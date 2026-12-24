@@ -14,6 +14,11 @@ export const site = {
     "Undergraduate research and software projects in machine learning, optimization, and engineering.",
 };
 
+const cvis2026 = {
+  conference: "12th Annual Conference on Vision and Intelligent Systems — University of Waterloo, Canada (2026)",
+  status: "Accepted poster",
+};
+
 export const publications = [
   {
     id: "intellisys-2027",
@@ -28,16 +33,14 @@ export const publications = [
     id: "cvis-2026-eeg",
     title: "Representation Matters: Privacy-Utility Trade-offs of Raw and Grayscale EEG under Differential Privacy",
     authors: "B. Bhatt, P. Ravishankar, and G. Bajwa",
-    conference: "CVIS 2026",
-    status: "Accepted",
+    ...cvis2026,
     authorPosition: 1,
   },
   {
     id: "cvis-2026-mnist",
     title: "When Does Adversarial Training Stop a Backdoor Attack? A Study on MNIST",
     authors: "P. Ravishankar, B. Bhatt, and G. Bajwa",
-    conference: "CVIS 2026",
-    status: "Accepted",
+    ...cvis2026,
     authorPosition: 2,
   },
 ];
@@ -70,18 +73,18 @@ export const projects: Project[] = [
     description:
       "Studying how representation, model architecture, and task affect privacy–utility trade-offs in differentially private EEG learning.",
     overview:
-      "Research with Dr. Garima Bajwa on privacy and predictive utility in EEG learning. The CVIS 2026 work compares raw and grayscale ERP CORE N170 EEG representations. The IntelliSys 2027 work studies the effects of representation, architecture, and task. Related work examines subject-identity leakage in EEG-based dementia classification across Alzheimer's disease, frontotemporal dementia, and healthy controls.",
+      "Research with Dr. Garima Bajwa on privacy and predictive utility in EEG learning. The IntelliSys 2027 study compares representations, architectures, and task effects across four EEG classification tasks from ERP CORE and PhysioNet. Related work compares raw and grayscale N170 representations and examines identity leakage in EEG-based dementia classification across Alzheimer's disease, frontotemporal dementia, and healthy controls.",
     problem:
       "A diagnostic model can perform well while retaining unintended subject-identifying information. Measuring both outcomes requires careful data splitting and reproducible evaluation.",
     contributions: [
-      "Built reproducible EEG preprocessing, representation conversion, training, and evaluation pipelines with subject-wise data splits.",
-      "Compared raw and grayscale EEG with matched CNNs under non-private and differentially private training at four privacy budgets for the CVIS 2026 study.",
+      "Built reproducible EEG preprocessing, training, and evaluation pipelines with participant-disjoint data splits.",
+      "Ran an N170 sweep across 19 nominal privacy budgets, with architecture and clipping ablations and selected three-seed comparisons.",
       "Implemented baselines including EEGNet and ShallowFBCSPNet and investigated subject-identity leakage alongside diagnostic performance.",
       "Presented “Balancing Privacy and Utility in EEG-Based Dementia Classification” at the Rita Nicholas Undergraduate Research Conference at Lakehead University in February 2026."
     ],
     outcome:
-      "The CVIS 2026 study found that representation choice affected privacy–utility trade-offs and that repeated-trial subject identity recovery remained high under trial-level privacy training. The first-author IntelliSys 2027 paper was accepted for oral presentation and publication.",
-    stack: ["Python", "PyTorch", "MNE-Python", "scikit-learn", "Opacus", "Differential privacy", "Subject-wise evaluation"]
+      "In one single-seed N170 comparison under differentially private SGD, compact complex Fourier inputs reduced closed-set identity balanced accuracy from 52.54% to 30.54% for enrolled participants unseen by the encoder. Default-threshold validation task balanced accuracy was 57.36% versus 57.32%. These identity scores measure empirical predictability. The formal differential privacy guarantee applies at the trial level. The first-author IntelliSys 2027 paper was accepted for oral presentation and publication.",
+    stack: ["Python", "PyTorch", "MNE-Python", "scikit-learn", "Opacus", "Trial-level differential privacy", "Participant-disjoint evaluation"]
   },
   {
     slug: "charged-particle-dynamics",
@@ -224,6 +227,24 @@ export const projects: Project[] = [
     stack: ["Software repository mining", "Empirical research"]
   },
   {
+    slug: "into-the-reviewverse",
+    title: "Into the ReviewVerse — AI-Powered Product Review Analysis",
+    eyebrow: "Collaborative hackathon project",
+    category: "AI / ML",
+    period: "July 2023",
+    description: "A machine learning web app that analyzes product reviews and summarizes their pros and cons to help shoppers compare products.",
+    overview: "The team combined a Flask web app with a review analysis pipeline based on LLaMA and LoRA.",
+    problem: "Key product advantages and disadvantages can be hard to find across many individual reviews.",
+    contributions: [
+      "Developed backend functionality using Python and Flask.",
+      "Assisted with dataset preparation for the machine learning pipeline.",
+      "Collaborated on integrating AI-powered review analysis into a functional web application."
+    ],
+    outcome: "The application returns a concise list of product advantages and disadvantages from the reviews it analyzes.",
+    stack: ["Python", "Flask", "LLaMA", "LoRA", "PyTorch", "JavaScript", "WebAssembly"],
+    proof: { label: "View project on Devpost", href: "https://devpost.com/software/into-the-reviewverse" }
+  },
+  {
     slug: "dygnostech",
     title: "DygnosTech · Side-Effect Prediction",
     eyebrow: "MetroHacks · Winner",
@@ -264,13 +285,19 @@ export const projects: Project[] = [
   }
 ];
 
+export const quantumVolunteerResearch = {
+  organization: "Lakehead University",
+  supervisor: "Dr. Saad Bin Ahmed",
+  role: "Volunteer Researcher — Quantum Computing & Quantum Machine Learning",
+  period: "January 2026 – May 2026",
+  activities: [
+    "Assisted with literature reviews on quantum computing approaches to Transformer architectures and attention mechanisms.",
+    "Took part in research discussions and preliminary exploration of how the attention architecture introduced in Attention Is All You Need could be implemented in a quantum computing framework.",
+    "Gained foundational research experience in quantum machine learning, quantum information processing, and quantum attention mechanisms.",
+  ],
+};
+
 export const otherExperience = [
-  {
-    organization: "Lakehead University · Dr. Saad Bin Ahmed",
-    role: "Volunteer Researcher · Quantum Computing",
-    date: "Jan – Apr 2026",
-    text: "Contributed to a preliminary exploration of quantum implementations of the Transformer attention mechanism."
-  },
   {
     organization: "University of Toronto Aerospace Team",
     role: "Thermal Team Researcher",

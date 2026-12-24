@@ -55,6 +55,8 @@ h1,h2,h3,p { margin-top: 0; }
 .entry-main p { margin: 0 0 10px; color: #50565c; line-height: 1.68; }
 .entry-main .entry-context { font-size: 13px; color: #73777d; margin-bottom: 10px; }
 .entry-main .entry-contribution { font-size: 14px; color: #4f5559; }
+.entry-activities { margin: 0 0 10px; padding-left: 21px; color: #50565c; line-height: 1.68; }
+.entry-activities li + li { margin-top: 4px; }
 .entry-contribution strong { color: var(--ink); font-weight: 600; }
 .entry-link { display: inline-block; font-size: 13px; color: var(--link); margin-top: 3px; }
 .entry-link:hover { text-decoration: underline; text-underline-offset: 3px; }
